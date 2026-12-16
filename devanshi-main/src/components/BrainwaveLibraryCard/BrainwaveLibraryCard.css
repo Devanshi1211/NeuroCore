@@ -1,0 +1,204 @@
+/* ===== BrainwaveLibraryCard ===== */
+
+.bw-library-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+
+.bw-library-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--card-accent, rgba(168, 85, 247, 0.4));
+  box-shadow:
+    0 20px 40px -15px rgba(0, 0, 0, 0.5),
+    0 0 30px -10px var(--card-accent);
+}
+
+/* Accent glow line at top */
+.bw-card-accent-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--card-accent), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.bw-library-card:hover .bw-card-accent-line {
+  opacity: 1;
+}
+
+/* Header */
+.bw-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.bw-card-icon-wrapper {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--card-accent) 15%, transparent),
+    color-mix(in srgb, var(--card-accent) 5%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--card-accent) 25%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.bw-library-card:hover .bw-card-icon-wrapper {
+  box-shadow: 0 0 20px color-mix(in srgb, var(--card-accent) 30%, transparent);
+  transform: scale(1.05);
+}
+
+.bw-card-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.bw-card-name {
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.bw-card-frequency {
+  color: var(--card-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* Stats */
+.bw-card-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bw-card-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.bw-stat-label {
+  color: #a1a1aa;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+  min-width: 130px;
+}
+
+.bw-stat-bar-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.bw-stat-bar-fill {
+  height: 100%;
+  background: var(--card-accent);
+  border-radius: 100px;
+  transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--card-accent) 40%, transparent);
+}
+
+.bw-stat-value {
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  min-width: 36px;
+  text-align: right;
+}
+
+/* Best For Tag */
+.bw-card-best-for {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.bw-best-for-label {
+  color: #71717a;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.bw-best-for-value {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.85rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--card-accent);
+  background: color-mix(in srgb, var(--card-accent) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--card-accent) 20%, transparent);
+}
+
+/* Description */
+.bw-card-description {
+  color: #a1a1aa;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  flex: 1;
+}
+
+/* Action Button */
+.bw-card-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.03);
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  align-self: flex-start;
+}
+
+.bw-card-button svg {
+  transition: transform 0.3s ease;
+}
+
+.bw-card-button:hover {
+  background: color-mix(in srgb, var(--card-accent) 15%, transparent);
+  border-color: color-mix(in srgb, var(--card-accent) 40%, transparent);
+  color: var(--card-accent);
+  transform: translateX(2px);
+}
+
+.bw-card-button:hover svg {
+  transform: translateX(4px);
+}

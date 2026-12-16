@@ -1,0 +1,88 @@
+=================================================
+BACKEND INTEGRATION GUIDE - AI BRAIN STATE SYSTEM
+=================================================
+
+This document outlines exactly how and where to connect your future Python backend (Flask/FastAPI/Django) to this React frontend, and what must be done beforehand.
+
+1. ARCHITECTURE OVERVIEW
+------------------------
+Currently, the UI is 100% "Backend-Ready." It does not hardcode data into the components. Instead, every component asks the "Service Layer" for data. Right now, the service layer is pretending to be a backend by waiting a few milliseconds and returning mock data.
+
+2. WHERE TO CONNECT THE BACKEND
+-------------------------------
+All backend connections happen exclusively in the `src/services/` directory. You will never need to edit the UI components (`.jsx` files) to connect the backend.
+
+File: `src/services/api.js`
+- This file is your main gateway. 
+- When your Python server is running (e.g., on http://localhost:5000), you will install Axios (`npm install axios`).
+- You will create an Axios instance here:
+  `export const api = axios.create({ baseURL: 'http://localhost:5000/api' });`
+
+File: `src/services/dashboardService.js` (Example)
+- Currently, this file returns `mockDashboardData`.
+- To connect the real backend, you will change it to:
+  `export const getDashboardData = async () => {`
+  `    const response = await api.get('/dashboard');`
+  `    return response.data;`
+  `};`
+- The Dashboard UI will instantly begin rendering the live Python data instead of the mock data.
+
+3. WHAT TO DO BEFORE CONNECTING
+-------------------------------
+Before you attempt to link the React frontend to the Python backend, ensure the following steps are completed on the backend:
+
+A) Establish the Data Pipeline:
+   Ensure your Python script is successfully reading raw EEG data (from hardware or CSV), preprocessing it, and generating predictions using your ML model (TensorFlow/PyTorch).
+
+B) Create the REST API:
+   Wrap your Python pipeline in a web framework like Flask or FastAPI. You must create specific endpoints that the frontend can call. For example:
+   - `POST /api/scan` -> Initiates an EEG brain scan, runs the ML classification pipeline, and returns the result schema.
+   - `GET /api/scan/history` -> Returns previous diagnostic reports.
+   - `GET /api/status` -> Returns hardware EEG connection status.
+
+C) Match the JSON Schema:
+   Your Python API *must* return JSON data that matches the structure the frontend expects. 
+   Check `src/pages/Analysis.jsx` for the exact `ScanResult` schema.
+   For example, your Python API should return a JSON object like:
+   {
+     "dominantState": "Beta",
+     "confidence": 89,
+     "regions": {
+       "Frontal Lobe": 89,
+       "Motor Cortex": 75,
+       "Occipital Lobe": 40,
+       "Hippocampus": 30,
+       "Amygdala": 15,
+       "Brainstem": 10
+     },
+     "cells": {
+       "total": 86,
+       "active": 62,
+       "damaged": 4.5
+     },
+     "waves": {
+       "Alpha": 42,
+       "Beta": 89,
+       "Theta": 28,
+       "Delta": 15,
+       "Gamma": 8
+     },
+     "recommendations": [
+       "Start a brain-healthy diet and exercise regularly to promote neural plasticity.",
+       "Incorporate mindfulness meditation for 15 minutes daily to regulate amygdala response.",
+       "Maintain a consistent sleep-wake schedule to optimize glymphatic system drainage."
+     ]
+   }
+
+D) Enable CORS (Cross-Origin Resource Sharing):
+   Since your React app runs on port 5173 and your Python app will likely run on port 5000 or 8000, your browser will block the connection for security reasons. You MUST install and enable CORS in your Python app (e.g., `flask-cors` for Flask, or `CORSMiddleware` for FastAPI) to allow localhost:5173 to communicate with it.
+
+4. INTEGRATION CHECKLIST
+------------------------
+[ ] Python ML model is trained and predicting accurately.
+[ ] Python API server is running locally on a specific port.
+[ ] Python API endpoints return the exact JSON structure found in the ScanResult mock data.
+[ ] Python API has CORS enabled.
+[ ] Frontend `npm install axios` is run.
+[ ] `src/services/api.js` is updated with the Python server's Base URL.
+[ ] `src/services/*.js` files are updated to use `api.post('/scan')` instead of local generation triggers.

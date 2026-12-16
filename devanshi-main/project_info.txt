@@ -1,0 +1,59 @@
+=================================================
+AI BRAIN STATE DETECTION SYSTEM - PROJECT INFO
+=================================================
+
+OVERVIEW
+--------
+This project is an advanced web application designed to visualize and decode human cognitive states using Artificial Intelligence and Electroencephalogram (EEG) technology. The frontend is built using React and Vite, featuring a premium, dark-mode, glassmorphic design system.
+
+PAGES & ARCHITECTURE
+--------------------
+1. Home (/)
+   - A landing page with an animated video hero section.
+   - Contains preview summaries of all other internal pages.
+
+2. About (/about)
+   - Details the project overview, problem statement, core objectives, and the technology stack (React, Python, TensorFlow).
+
+3. Features (/features)
+   - A grid layout showcasing the distinct capabilities of the system categorized into: AI Features, EEG Features, Dashboard Features, and Future Features.
+
+4. How It Works (/how-it-works)
+   - A vertical animated timeline explaining the 7-step data pipeline: 
+     User -> EEG Device -> Signal Collection -> Preprocessing -> AI Model -> Prediction -> Dashboard.
+
+5. Brainwaves (/brainwaves)
+   - An educational page breaking down the 5 core brainwave frequencies (Delta, Theta, Alpha, Beta, Gamma). Includes their descriptions, frequencies, and typical associated activities.
+
+6. Dashboard (/dashboard)
+   - A clinical AI medical report interface that displays details of the scan.
+   - Shows the dominant cognitive state, accuracy confidence, circular wave doughnut charts, active cells, damaged cells, neurotransmitter receptor levels, and AI recommendations.
+   - Uses the dynamic ScanResult object shared by the Analysis scanner.
+
+7. Analysis (/analysis)
+   - A futuristic EEG brain scanner page.
+   - Features slow-orbiting synapse particles, opposing concentric hologram rings, and animated region markers targeting Frontal Lobe, Motor Cortex, Occipital, Hippocampus, Amygdala, and Brainstem.
+   - Ticks through 16 automated pipeline scanning phases (700ms each) from 0% to 100% and displays a Success checkmark animation.
+   - Generates and presents a dynamic ScanResult summary card with buttons to reset/rescan or view the full report on the Dashboard.
+
+8. Team (/team)
+   - Professional profile cards for the project creators outlining their roles and expertise.
+
+HOW IT WORKS (UNDER THE HOOD)
+-----------------------------
+1. Data Layer (`src/data/`):
+   Instead of hardcoding data into UI components, all text, features, and metrics are stored in pure JS files (e.g., `brainwaves.js`, `mockDashboardData.js`). This makes updating the site's content trivial.
+
+2. Service Layer (`src/services/`):
+   The frontend is "Backend-Ready." It fetches data asynchronously via service files (e.g., `dashboardService.js`). Right now, these services simulate network latency (`simulateDelay`) and return the mock data. When a real Python backend is attached, the mock returns can simply be replaced with Axios API calls, and the UI won't need to change at all.
+
+3. Component Library (`src/components/`):
+   The UI is constructed using highly reusable global components (`Container`, `SectionTitle`, `Button`, `PageHero`, etc.) to ensure absolute consistency across every single page.
+
+RUNNING THE PROJECT
+-------------------
+To run the development server locally:
+1. Open terminal in the project root.
+2. Run `npm install` (if dependencies are not installed).
+3. Run `npm run dev`.
+4. Open the provided localhost URL in your browser.

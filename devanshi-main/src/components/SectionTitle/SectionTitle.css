@@ -1,0 +1,30 @@
+.section-title-wrapper {
+  margin-bottom: 4rem;
+}
+
+.section-title-wrapper.align-center {
+  text-align: center;
+}
+
+.section-title-wrapper.align-center .section-subtitle {
+  margin: 0 auto;
+}
+
+.section-title-wrapper.align-left {
+  text-align: left;
+}
+
+.section-title {
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+  color: #a1a1aa;
+  font-size: 1.15rem;
+  max-width: 600px;
+  line-height: 1.6;
+}
