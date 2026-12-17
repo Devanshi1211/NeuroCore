@@ -25,3 +25,12 @@ dist-ssr
 
 # Large video files (exceed GitHub size limit)
 src/assets/videos/hero example2.mp4
+
+# Python cache, SQLite databases, and environment secrets
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
